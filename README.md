@@ -27,6 +27,17 @@ npm run dev:server   # auth backend only
 npm run dev:client   # frontend only
 ```
 
+## Always-on local service
+
+This Mac is configured to serve the production build at http://localhost:5173 using the `com.hearth.local` LaunchAgent. It starts automatically at login and restarts if the server exits.
+
+After changing the source, deploy the updated version with:
+
+```bash
+npm run service:deploy
+launchctl kickstart -k gui/$(id -u)/com.hearth.local
+```
+
 ## Auth and login
 
 - Sign up with an email address or a 10-digit phone number.

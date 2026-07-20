@@ -9,11 +9,14 @@
     "dev:server": "node ./server.js",
     "dev:all": "npm run dev",
     "build": "tsc -b && vite build",
+    "service:deploy": "zsh ./scripts/deploy-local-service.sh",
     "start": "node ./server.js",
     "preview": "vite preview"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
+    "body-parser": "^2.3.0",
+    "express": "^5.2.1",
     "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
@@ -23,8 +26,6 @@
   "devDependencies": {
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "body-parser": "latest",
-    "concurrently": "^10.0.3",
-    "express": "latest"
+    "concurrently": "^10.0.3"
   }
 }
