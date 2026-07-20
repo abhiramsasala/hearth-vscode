@@ -2,6 +2,8 @@ import express from 'express'
 import bodyParser from 'body-parser'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 if (fs.existsSync('.env')) {
   for (const line of fs.readFileSync('.env', 'utf8').split(/\r?\n/)) {
@@ -11,7 +13,8 @@ if (fs.existsSync('.env')) {
 }
 
 const app = express()
-const port = 5174
+const port = Number(process.env.PORT || 5174)
+const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 app.use(bodyParser.json())
 
@@ -343,6 +346,14 @@ app.patch('/api/venue-bookings/:id', async (req, res) => {
   return res.json({ success: true, booking })
 })
 
-app.listen(port, () => {
-  console.log(`Auth server running at http://localhost:${port}`)
+app.get('/api/health', (_req, res) => res.json({ success: true, service: 'hearth' }))
+
+app.use(express.static(path.join(rootDir, 'dist')))
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || req.path.startsWith('/api/')) return next()
+  return res.sendFile(path.join(rootDir, 'dist', 'index.html'))
+})
+
+app.listen(port, '0.0.0.0', () => {
+  console.log(`Hearth server running on port ${port}`)
 })

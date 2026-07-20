@@ -56,3 +56,7 @@ Set `VENUE_WEBHOOK_URLS` to a JSON object keyed by venue ID to forward confirmed
 After payment verification, the booking is marked `awaiting_venue` and the matching venue webhook receives a `booking.requested` event. The venue accepts or declines it with `PATCH /api/venue-bookings/:bookingId`, an `Authorization: Bearer <venue token>` header, and `{ "status": "confirmed" }` or `{ "status": "declined" }`. Configure per-venue secrets in `VENUE_TOKENS`. Customers see the latest owner decision in **My bookings**.
 
 MSG91 SMS notifications use the server-only `MSG91_AUTH_KEY` and `MSG91_BOOKING_TEMPLATE_ID`. The approved flow must define `VAR1` through `VAR5` as venue, date, time, guests and status. Booking requests are sent to the venue phone; confirmations or declines are sent to customers who signed in with a phone number. Indian SMS delivery requires an approved DLT template.
+
+## Public deployment
+
+The repository includes `render.yaml` for a full-stack Render deployment. Render builds the React application and starts the Express server on its assigned `PORT`. Demo payment mode is enabled by default; configure Razorpay and MSG91 secrets in the Render dashboard before switching to real payments and messaging.
