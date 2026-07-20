@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: hearth-vscode
+    name: hearth-dinner
     runtime: node
     plan: free
     region: singapore
