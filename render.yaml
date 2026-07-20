@@ -3,6 +3,11 @@ services:
     name: hearth-vscode
     runtime: node
     plan: free
+    region: singapore
+    repo: https://github.com/abhiramsasala/hearth-diner
+    branch: main
+    autoDeployTrigger: commit
+    renderSubdomainPolicy: enabled
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health

@@ -71,3 +71,5 @@ MSG91 SMS notifications use the server-only `MSG91_AUTH_KEY` and `MSG91_BOOKING_
 ## Public deployment
 
 The repository includes `render.yaml` for a full-stack Render deployment. Render builds with `npm ci --include=dev && npm run build` so TypeScript and React types are available, then starts the Express server on its assigned `PORT`. Demo payment mode is enabled by default; configure Razorpay and MSG91 secrets in the Render dashboard before switching to real payments and messaging.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abhiramsasala/hearth-diner)
