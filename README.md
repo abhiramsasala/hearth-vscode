@@ -14,10 +14,10 @@ npm install
 npm run dev:all
 ```
 
-5. Open the local URL shown in the terminal, normally http://localhost:5176
+5. Open the local URL shown in the terminal, normally http://localhost:5173
 
 > `npm run dev:all` starts both:
-> - frontend app on `http://localhost:5176`
+> - frontend app on `http://localhost:5173`
 > - auth backend on `http://localhost:5174`
 
 If you want to run only one service separately:
